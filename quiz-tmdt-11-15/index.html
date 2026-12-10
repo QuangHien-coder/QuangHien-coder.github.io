@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Luyện Tập Trắc Nghiệm Internet &amp; TMĐT (Đề 11 – 15)</title>
+<style>
+  :root {
+    --bg: #f3f7f5;
+    --card: #ffffff;
+    --ink: #0f2922;
+    --mute: #52695f;
+    --border: #d7e4de;
+    --primary: #0f766e;
+    --primary-dark: #0b5d57;
+    --accent: #f97316;
+    --ok-bg: #dcfce7;
+    --ok-border: #16a34a;
+    --ok-text: #14532d;
+    --bad-bg: #fee2e2;
+    --bad-border: #dc2626;
+    --bad-text: #7f1d1d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #0b3d2e, #0f766e);
+    color: #fff;
+    padding: 18px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  header h1 { margin: 0; font-size: 1.15rem; }
+  header p { margin: 2px 0 0; font-size: 0.85rem; opacity: 0.9; }
+  .stats-pill {
+    background: rgba(255,255,255,0.16);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .container {
+    max-width: 960px;
+    margin: 18px auto 60px;
+    padding: 0 14px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(15,41,34,0.04);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn {
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn.secondary { background: #e6efeb; color: var(--ink); }
+  .btn.secondary:hover { background: #d6e5de; }
+  .btn.accent { background: var(--accent); color: #fff; }
+  .btn.accent:hover { background: #ea580c; }
+  .row-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    align-items: center;
+    font-size: 0.88rem;
+  }
+  .row-options label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  .progress-wrap {
+    height: 8px;
+    background: #e1ece7;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 12px 0 6px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.25s;
+  }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--mute);
+    margin-bottom: 6px;
+  }
+  .q-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+  .opt-list { display: grid; gap: 8px; }
+  .opt-btn {
+    text-align: left;
+    border: 1.5px solid var(--border);
+    background: #fafcfb;
+    color: var(--ink);
+    padding: 10px 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.94rem;
+    line-height: 1.45;
+    transition: all 0.12s;
+    display: flex;
+    gap: 8px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f0fdfa; }
+  .opt-btn.selected { border-color: var(--primary); background: #ccfbf1; font-weight: 600; }
+  .opt-btn.correct { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--bad-border); background: var(--bad-bg); color: var(--bad-text); font-weight: 600; }
+  .opt-letter { font-weight: 800; min-width: 22px; }
+  .feedback {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .feedback.ok { background: var(--ok-bg); color: var(--ok-text); }
+  .feedback.bad { background: var(--bad-bg); color: var(--bad-text); }
+  .nav-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+  }
+  .nav-dot {
+    width: 34px;
+    height: 30px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .nav-dot.done { background: #ccfbf1; border-color: var(--primary); }
+  .nav-dot.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+  .nav-dot.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); }
+  .result-banner {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border: 1.5px solid var(--ok-border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .result-banner h2 { margin: 0 0 6px; color: var(--ok-text); }
+  .sticky-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255,255,255,0.96);
+    border-top: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    z-index: 20;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>Luyện Tập Trắc Nghiệm: Internet &amp; Thương Mại Điện Tử</h1>
+      <p>Trọn bộ Đề 11 – Đề 15 (153 câu chuẩn đáp án Google Form)</p>
+    </div>
+    <div class="stats-pill" id="headerStats">0 / 153 câu · Đúng 0</div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="panel">
+    <div class="controls" id="filterTabs">
+      <button class="tab-btn active" data-filter="all">Tất cả (153)</button>
+      <button class="tab-btn" data-filter="11">Đề 11 (30)</button>
+      <button class="tab-btn" data-filter="12">Đề 12 (30)</button>
+      <button class="tab-btn" data-filter="13">Đề 13 (30)</button>
+      <button class="tab-btn" data-filter="14">Đề 14 (30)</button>
+      <button class="tab-btn" data-filter="15">Đề 15 (33)</button>
+      <button class="tab-btn" data-filter="wrong" id="wrongTabBtn">Câu làm sai (0)</button>
+    </div>
+
+    <div class="row-options">
+      <label><input type="radio" name="mode" value="practice" checked /> Chế độ Luyện tập (chấm ngay)</label>
+      <label><input type="radio" name="mode" value="exam" /> Chế độ Thi thử (nộp bài chấm điểm)</label>
+      <label><input type="checkbox" id="shuffleQ" /> Trộn câu hỏi</label>
+      <label><input type="checkbox" id="shuffleOpt" /> Trộn đáp án A/B/C/D</label>
+      <button class="btn secondary" id="resetBtn">Làm lại bộ này</button>
+    </div>
+
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <details>
+      <summary style="cursor:pointer;font-size:0.85rem;color:var(--mute);font-weight:600;">Bảng nhảy nhanh theo số câu</summary>
+      <div class="nav-grid" id="navGrid"></div>
+    </details>
+  </div>
+
+  <div class="result-banner" id="resultBanner">
+    <h2 id="resultScore">Kết quả</h2>
+    <p id="resultDetail" style="margin:0 0 10px;"></p>
+    <button class="btn" id="reviewWrongBtn">Ôn ngay các câu làm sai</button>
+  </div>
+
+  <div id="quizList"></div>
+</div>
+
+<div class="sticky-footer" id="examFooter" style="display:none;">
+  <button class="btn accent" id="submitExamBtn">Nộp bài &amp; Chấm điểm</button>
+  <button class="btn secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Lên đầu trang</button>
+</div>
+
+<script>
+const RAW_QUESTIONS = [{"num": 1, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Loại thẻ nào dưới đây là thẻ thanh toán?", "options": ["Thẻ nhân viên", "Thẻ khách hàng", "Thẻ điện thoại", "Thẻ trả trước"], "answerIndex": 3, "answerLetter": "D"}, {"num": 2, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Cái tên nào dưới đây KHÔNG phải là một ví điện tử?", "options": ["Momo Pay", "VTC Cab", "Zalo Pay", "Moca Pay"], "answerIndex": 1, "answerLetter": "B"}, {"num": 3, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Khi dùng ………, khách hàng không phải tự điền thông tin vào đơn hàng trực tuyến mà chỉ cần chạy phần mềm trên máy tính.", "options": ["Tiền số hóa", "Tiền điện tử", "Ví điện tử", "Séc điện tử"], "answerIndex": 2, "answerLetter": "C"}, {"num": 4, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Một khách hàng dùng thẻ mua sách qua mạng, số tiền thanh toán được trừ ngay vào tài khoản tiền gửi của họ ở Vietcombank. Khách hàng này dùng loại thẻ gì?", "options": ["Thẻ tín dụng (credit card)", "Thẻ ghi nợ (debit card)", "Thẻ mua hàng (charge card)", "Ví điện tử (e-wallet)"], "answerIndex": 1, "answerLetter": "B"}, {"num": 5, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Xét từ phía khách hàng dùng hóa đơn điện tử, điều nào KHÔNG phải là lợi ích của họ?", "options": ["Thanh toán không giới hạn thời gian, địa điểm", "Lưu trữ các loại hóa đơn dễ dàng hơn", "Giảm được chi phí cho khách hàng", "Nhận ít quảng cáo hơn từ bên gửi hóa đơn"], "answerIndex": 3, "answerLetter": "D"}, {"num": 6, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Thẻ thanh toán cho phép chủ thẻ rút tiền thẳng từ tài khoản tiền gửi của mình ở ngân hàng là loại thẻ nào?", "options": ["Thẻ ghi nợ, thẻ tín dụng", "Thẻ thanh toán điện tử", "Thẻ mua hàng", "Thẻ khách hàng VIP"], "answerIndex": 0, "answerLetter": "A"}, {"num": 7, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Đâu KHÔNG phải lợi ích doanh nghiệp có được khi dùng hóa đơn điện tử?", "options": ["Giúp doanh nghiệp hiện diện toàn cầu", "Nâng cao chất lượng phục vụ khách hàng", "Thu hút thêm khách hàng tiềm năng", "Giảm chi phí xử lý các giao dịch"], "answerIndex": 0, "answerLetter": "A"}, {"num": 8, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Điểm hạn chế khó khắc phục nhất khi phát triển Internet banking tại Việt Nam là gì?", "options": ["Khó bảo đảm an toàn, bảo mật", "Thiếu vốn đầu tư, thiếu công nghệ", "Trình độ ngành ngân hàng còn yếu", "Thị trường tiềm năng chưa lớn"], "answerIndex": 0, "answerLetter": "A"}, {"num": 9, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Yếu tố nào dưới đây KHÔNG là lợi ích của dịch vụ ngân hàng điện tử?", "options": ["Thanh toán hóa đơn trực tuyến", "Tra cứu tài khoản, giao dịch đã làm", "Truy cập mọi nơi, mọi lúc", "Làm việc trực tiếp với nhân viên"], "answerIndex": 3, "answerLetter": "D"}, {"num": 10, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Một người vào website của nhà cung cấp điện, điện thoại, Internet và nhập thông tin tài khoản để trả tiền. Đây là hình thức thanh toán điện tử nào?", "options": ["Trả hóa đơn trực tuyến", "Cổng tổng hợp hóa đơn", "Ngân hàng điện tử", "Thẻ tín dụng ảo"], "answerIndex": 0, "answerLetter": "A"}, {"num": 11, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Loại thẻ nào có mức bảo mật cao hơn các loại còn lại?", "options": ["Thẻ mua hàng", "Thẻ rút tiền ATM", "Thẻ thông minh", "Thẻ từ"], "answerIndex": 2, "answerLetter": "C"}, {"num": 12, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Tiếp thị qua công cụ tìm kiếm (SEM) được hiểu là gì?", "options": ["Tiếp thị trên công cụ tìm kiếm, trả tiền quảng cáo để tăng lượt truy cập và thứ hạng trên trang kết quả", "Làm marketing trên Internet qua các kênh mạng xã hội để xây dựng thương hiệu, quảng bá sản phẩm", "Dùng email gửi thông điệp tiếp thị trực tiếp nhằm thu hút khách hàng mới, giữ chân khách hàng cũ", "Trả tiền để quảng cáo hiện trên công cụ tìm kiếm và nền tảng như Facebook, YouTube, Instagram"], "answerIndex": 0, "answerLetter": "A"}, {"num": 13, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Tiếp thị qua mạng xã hội (Social Media Marketing) được hiểu là gì?", "options": ["Tiếp thị trên công cụ tìm kiếm, trả tiền quảng cáo để tăng lượt truy cập và thứ hạng trên trang kết quả", "Làm marketing trên Internet qua các kênh mạng xã hội để xây dựng thương hiệu, quảng bá sản phẩm", "Dùng email gửi thông điệp tiếp thị trực tiếp nhằm thu hút khách hàng mới, giữ chân khách hàng cũ", "Trả tiền để quảng cáo hiện trên công cụ tìm kiếm và nền tảng như Facebook, YouTube, Instagram"], "answerIndex": 1, "answerLetter": "B"}, {"num": 14, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Tiếp thị qua thư điện tử (Email Marketing) được hiểu là gì?", "options": ["Tiếp thị trên công cụ tìm kiếm, trả tiền quảng cáo để tăng lượt truy cập và thứ hạng trên trang kết quả", "Làm marketing trên Internet qua các kênh mạng xã hội để xây dựng thương hiệu, quảng bá sản phẩm", "Dùng email gửi thông điệp tiếp thị trực tiếp nhằm thu hút khách hàng mới, giữ chân khách hàng cũ", "Trả tiền để quảng cáo hiện trên công cụ tìm kiếm và nền tảng như Facebook, YouTube, Instagram"], "answerIndex": 2, "answerLetter": "C"}, {"num": 15, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Tiếp thị trả tiền theo lượt nhấp (Pay-per-click, PPC) được hiểu là gì?", "options": ["Tiếp thị trên công cụ tìm kiếm, trả tiền quảng cáo để tăng lượt truy cập và thứ hạng trên trang kết quả", "Làm marketing trên Internet qua các kênh mạng xã hội để xây dựng thương hiệu, quảng bá sản phẩm", "Dùng email gửi thông điệp tiếp thị trực tiếp nhằm thu hút khách hàng mới, giữ chân khách hàng cũ", "Trả tiền để quảng cáo hiện trên công cụ tìm kiếm và nền tảng như Facebook, YouTube, Instagram"], "answerIndex": 3, "answerLetter": "D"}, {"num": 16, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Điều nào KHÔNG phải là lợi ích của marketing trực tuyến đối với doanh nghiệp?", "options": ["Nắm thông tin thị trường, đối tác hiệu quả để có chiến lược tối ưu trong và ngoài nước", "Xây dựng chiến lược marketing toàn cầu chi phí thấp nhờ giảm phí quảng cáo, hội chợ", "Tạo niềm tin vì khách hàng được trực tiếp cầm nắm, dùng thử sản phẩm trước khi mua", "Cá biệt hóa sản phẩm tới từng khách, vừa phục vụ số đông vừa cá nhân hóa từng người"], "answerIndex": 2, "answerLetter": "C"}, {"num": 17, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Phối thức 4P trong marketing trực tuyến gồm những yếu tố nào?", "options": ["Product, Price, Promotion, Presentation", "Product, Price, Promotion, Place", "Product, Price, Promotion, Progress", "Product, Price, Promotion, Procedure"], "answerIndex": 1, "answerLetter": "B"}, {"num": 18, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Phương án nào mô tả chiến lược marketing dựa trên sản phẩm?", "options": ["Tập trung xây dựng sản phẩm, thương hiệu, chuỗi sản phẩm theo chủ đề, trưng bày theo nhóm", "Lấy khách hàng làm trung tâm, chia khách thành nhóm cùng đặc điểm, ưu tiên đáp ứng nhu cầu", "Lấy việc hạ giá thành làm trung tâm, giảm tối đa tổng chi phí khách phải trả để có sản phẩm", "Lấy địa điểm lưu trữ, phân phối làm trung tâm, có hàng đúng nơi và đúng thời điểm để bán"], "answerIndex": 0, "answerLetter": "A"}, {"num": 19, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Phương án nào mô tả chiến lược marketing dựa trên khách hàng?", "options": ["Tập trung xây dựng sản phẩm, thương hiệu, chuỗi sản phẩm theo chủ đề, trưng bày theo nhóm", "Lấy khách hàng làm trung tâm, chia khách thành nhóm cùng đặc điểm, ưu tiên đáp ứng nhu cầu", "Lấy việc hạ giá thành làm trung tâm, giảm tối đa tổng chi phí khách phải trả để có sản phẩm", "Lấy địa điểm lưu trữ, phân phối làm trung tâm, có hàng đúng nơi và đúng thời điểm để bán"], "answerIndex": 1, "answerLetter": "B"}, {"num": 20, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Phương án nào mô tả chiến lược marketing dựa trên giá?", "options": ["Tập trung xây dựng sản phẩm, thương hiệu, chuỗi sản phẩm theo chủ đề, trưng bày theo nhóm", "Lấy khách hàng làm trung tâm, chia khách thành nhóm cùng đặc điểm, ưu tiên đáp ứng nhu cầu", "Lấy việc hạ giá thành làm trung tâm, giảm tối đa tổng chi phí khách phải trả để có sản phẩm", "Lấy địa điểm lưu trữ, phân phối làm trung tâm, có hàng đúng nơi và đúng thời điểm để bán"], "answerIndex": 2, "answerLetter": "C"}, {"num": 21, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Quảng cáo trực tuyến dạng banner là gì?", "options": ["Quảng cáo hiện trong một cửa sổ mới bật ra khi người dùng mở trang web", "Ảnh tĩnh hoặc ảnh động được hiển thị trong các khung của trang web khác", "Quảng cáo đa phương tiện phủ lên nội dung trang và tự tắt sau một lúc", "Quảng cáo nằm giữa dòng tin cập nhật từ bạn bè và trang theo dõi trên Facebook"], "answerIndex": 1, "answerLetter": "B"}, {"num": 22, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Quảng cáo trực tuyến dạng pop-up là gì?", "options": ["Quảng cáo hiện trong một cửa sổ mới bật ra khi người dùng mở trang web", "Ảnh tĩnh hoặc ảnh động được hiển thị trong các khung của trang web khác", "Quảng cáo đa phương tiện phủ lên nội dung trang và tự tắt sau một lúc", "Quảng cáo nằm giữa dòng tin cập nhật từ bạn bè và trang theo dõi trên Facebook"], "answerIndex": 0, "answerLetter": "A"}, {"num": 23, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Quảng cáo trực tuyến dạng News Feed là gì?", "options": ["Quảng cáo hiện trong một cửa sổ mới bật ra khi người dùng mở trang web", "Ảnh tĩnh hoặc ảnh động được hiển thị trong các khung của trang web khác", "Quảng cáo đa phương tiện phủ lên nội dung trang và tự tắt sau một lúc", "Quảng cáo nằm giữa dòng tin cập nhật từ bạn bè và trang theo dõi trên Facebook"], "answerIndex": 3, "answerLetter": "D"}, {"num": 24, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Trong marketing trực tuyến, SEO (Search Engine Optimization) là gì?", "options": ["Tối ưu chức năng tìm kiếm sản phẩm trên website TMĐT của chính doanh nghiệp", "Quy trình nâng thứ hạng website trên công cụ tìm kiếm để người dùng dễ tìm thấy", "Marketing theo hiệu suất, trả hoa hồng theo lượt truy cập hoặc doanh số mang lại", "Làm video hướng dẫn, đánh giá sản phẩm trên YouTube kèm link mua và lời kêu gọi"], "answerIndex": 1, "answerLetter": "B"}, {"num": 25, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Đâu KHÔNG phải là lợi ích của hệ thống CRM?", "options": ["Phục vụ khách tốt hơn, nâng hiệu quả bộ phận hỗ trợ", "Giúp xử lý đơn hàng nhanh, đơn giản hóa tiếp thị và bán", "Quản lý tồn kho và hỗ trợ giải quyết việc vận chuyển", "Tìm ra khách hàng mới, tăng doanh thu từ khách hàng"], "answerIndex": 2, "answerLetter": "C"}, {"num": 26, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Năm thành phần nào tạo thành vòng tròn khép kín trong quy trình hoạt động của CRM?", "options": ["Product, Price, Service, Analysis, Collaborative", "Sales, Marketing, Service, Analysis, Collaborative", "Sales, Marketing, Service, Place, Product", "Sales, Marketing, Place, Analysis, Collaborative"], "answerIndex": 1, "answerLetter": "B"}, {"num": 27, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Quảng cáo và marketing dựa trên mạng xã hội là gì?", "options": ["Hiển thị banner, video, trò chơi, tin nhắn, mã QR, phiếu giảm giá trong ứng dụng và game", "Dùng mạng xã hội như Facebook, Twitter, Instagram để xây thương hiệu và tăng doanh số", "Quy trình nâng thứ hạng website trên công cụ tìm kiếm để người dùng dễ tìm thấy hơn", "Marketing theo hiệu suất, trả hoa hồng theo lượt truy cập hoặc doanh số đơn hàng"], "answerIndex": 1, "answerLetter": "B"}, {"num": 28, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Nhật ký giao dịch web là gì?", "options": ["Tệp tạm tạo trên máy người dùng khi vào web, lưu thông tin như tài khoản đăng nhập cho lần sau", "Dùng mạng xã hội như Facebook, Twitter, Instagram để thu thập dữ liệu về người dùng", "Thông tin về hành vi, thói quen, trang đã ghé, nội dung tìm kiếm do phần mềm máy chủ ghi lại", "Thông tin người dùng thu thập qua khảo sát trực tuyến về chất lượng sản phẩm, dịch vụ"], "answerIndex": 2, "answerLetter": "C"}, {"num": 29, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Tập tin cookie là gì?", "options": ["Tệp tạm tạo trên máy người dùng khi vào web, lưu thông tin như tài khoản đăng nhập cho lần sau", "Dùng mạng xã hội như Facebook, Twitter, Instagram để thu thập dữ liệu về người dùng", "Thông tin về hành vi, thói quen, trang đã ghé, nội dung tìm kiếm do phần mềm máy chủ ghi lại", "Thông tin người dùng thu thập qua khảo sát trực tuyến về chất lượng sản phẩm, dịch vụ"], "answerIndex": 0, "answerLetter": "A"}, {"num": 30, "de": 11, "deTitle": "IE-New-Bài tập 11", "question": "Khoản nào KHÔNG thuộc chi phí tạo lập nền tảng cho marketing trực tuyến?", "options": ["Chi phí làm website", "Chi phí lập Fanpage, kênh YouTube", "Chi phí làm nội dung, hình ảnh, video", "Chi phí trả cho Google, Facebook, TikTok"], "answerIndex": 3, "answerLetter": "D"}, {"num": 31, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Yếu tố nào KHÔNG giúp giảm chi phí cho marketing trực tuyến?", "options": ["Thương hiệu uy tín, sản phẩm hot và chất lượng", "Kỹ thuật và nội dung chạy quảng cáo tốt", "Đội ngũ tư vấn và chính sách hậu mãi tốt", "Doanh nghiệp có rất nhiều sản phẩm, hàng hóa"], "answerIndex": 3, "answerLetter": "D"}, {"num": 32, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Công ty ABC gửi email cho khách hàng trung thành với mong muốn họ chuyển tiếp thông điệp cho bạn bè, đồng nghiệp. Đây là hình thức marketing nào?", "options": ["Push marketing", "Pull marketing", "Test marketing", "Viral marketing"], "answerIndex": 3, "answerLetter": "D"}, {"num": 33, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Phương án nào nêu lợi ích lớn mà doanh nghiệp có được khi tham gia E-Marketing?", "options": ["Marketing toàn cầu, mua bán hàng hóa và dịch vụ trên toàn cầu", "Chi phí truyền thông thấp, tiếp cận nhiều người, đa phương tiện, tương tác cao", "Chi phí truyền thông cao, ít người tiếp nhận, tương tác và phản hồi trực tiếp", "Doanh nghiệp và người được tiếp thị có thể phản hồi, trao đổi trực tiếp với nhau"], "answerIndex": 1, "answerLetter": "B"}, {"num": 34, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Cá nhân hóa tiếp thị trong thương mại điện tử được thể hiện qua phương án nào?", "options": ["Website phân biệt khách hàng theo thói quen mua sắm chứ không theo tên gọi", "Website tạo tương tác, cá nhân hóa bằng cách nhấp chuột để sinh danh mục động", "Website cung cấp thông tin để mỗi khách hàng tự xem, so sánh giữa các website", "Website thu hút khách, có tương tác để mỗi khách tự xem, so sánh các website"], "answerIndex": 1, "answerLetter": "B"}, {"num": 35, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Bộ phận nào KHÔNG liên quan trực tiếp đến CRM?", "options": ["Bán hàng", "Tiếp thị", "Kế toán", "Chăm sóc khách hàng"], "answerIndex": 2, "answerLetter": "C"}, {"num": 36, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Marketing trực tuyến mang lại lợi ích gì cho người bán?", "options": ["Dễ tiếp cận đúng đối tượng mục tiêu", "Giảm bớt được chi phí tiếp thị", "Thu thập nhanh thông tin thị trường, đối tác", "Tất cả các phương án còn lại"], "answerIndex": 3, "answerLetter": "D"}, {"num": 37, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Hoạt động nào KHÔNG thuộc Facebook Marketing?", "options": ["Tổ chức sự kiện (Event)", "Thiết kế Fanpage, đăng sản phẩm", "Gửi thư điện tử (Email)", "Chạy quảng cáo Facebook Ads"], "answerIndex": 2, "answerLetter": "C"}, {"num": 38, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "CRM KHÔNG hướng tới lợi ích nào dưới đây?", "options": ["Chăm sóc, quản lý khách hàng chuyên nghiệp", "Củng cố lòng trung thành của khách hàng", "Tìm cơ hội kinh doanh cùng với khách hàng", "Tăng thu từ phí dịch vụ chăm sóc khách hàng"], "answerIndex": 3, "answerLetter": "D"}, {"num": 39, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Hình thức nào KHÔNG phải là quảng cáo trực tuyến?", "options": ["Quảng cáo banner", "Quảng cáo pop-up", "Phát tờ rơi quảng cáo", "Quảng cáo News Feed"], "answerIndex": 2, "answerLetter": "C"}, {"num": 40, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "SEO nhằm mục đích gì?", "options": ["Nâng thứ hạng website để dễ được tìm thấy theo từ khóa", "Giúp khách hàng nhận email quảng cáo thường xuyên", "Đưa nội dung quảng cáo xuất hiện thường xuyên trên YouTube", "Giúp quảng cáo dễ tiếp cận các tài khoản Facebook"], "answerIndex": 0, "answerLetter": "A"}, {"num": 41, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Tiêu chí nào KHÔNG dùng để đánh giá một website TMĐT chuyên nghiệp?", "options": ["Nội dung được cập nhật liên tục", "Giá thành hợp lý", "Mức độ tương tác cao", "Thiết kế đạt chuẩn SEO"], "answerIndex": 1, "answerLetter": "B"}, {"num": 42, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Tiêu chí nào KHÔNG dùng để đánh giá website chuẩn SEO?", "options": ["Trang tải nhanh", "Ảnh tối ưu, nội dung mới", "Tương thích mọi thiết bị", "Tên miền dễ nhớ"], "answerIndex": 3, "answerLetter": "D"}, {"num": 43, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Công cụ (phần mềm) nào KHÔNG dùng để phân tích, đánh giá website?", "options": ["Google Analytics", "Kissmetrics", "Ahrefs", "WordPress"], "answerIndex": 3, "answerLetter": "D"}, {"num": 44, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Hình thức nào KHÔNG thuộc các loại quảng cáo Facebook?", "options": ["Quảng cáo lưu lượng truy cập", "Quảng cáo tin nhắn", "Quảng cáo AdWords", "Quảng cáo chuyển đổi"], "answerIndex": 2, "answerLetter": "C"}, {"num": 45, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Chỉ số nào đếm số lần một quảng cáo Facebook được hiển thị trên News Feed?", "options": ["CTR (Click through rate)", "Impression", "CR (Conversion rate)", "CPA (Cost per Action)"], "answerIndex": 1, "answerLetter": "B"}, {"num": 46, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Chỉ số nào thể hiện chi phí cho mỗi 1.000 lượt hiển thị quảng cáo trên Facebook?", "options": ["CPM (Cost per Mile)", "CPA (Cost per Action)", "CPT (Cost per Thousand)", "CPC (Cost per Click)"], "answerIndex": 0, "answerLetter": "A"}, {"num": 47, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Marketing 4P gồm các chiến lược nào?", "options": ["Sản xuất, giá, con người, quy trình", "Sản phẩm, giá, phân phối, xúc tiến bán", "Sản phẩm, quảng bá, giá cả, con người", "Sản phẩm, giá, quy trình, phân phối"], "answerIndex": 1, "answerLetter": "B"}, {"num": 48, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Điều nào KHÔNG phải là lợi ích của marketing trực tuyến đối với người tiêu dùng?", "options": ["Có nhiều lựa chọn hàng hóa hơn", "Tiết kiệm chi phí mua sắm", "Nhận được nhiều ưu đãi về giá", "Được chăm sóc chu đáo hơn"], "answerIndex": 1, "answerLetter": "B"}, {"num": 49, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "CRM là viết tắt của cụm từ nào?", "options": ["Customer Relationship Management", "Consumer Relationship Management", "Customer Relation Management", "Content Relation Management"], "answerIndex": 0, "answerLetter": "A"}, {"num": 50, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Quảng cáo hiển thị trong một cửa sổ mở ra khi người dùng truy cập trang web được gọi là gì?", "options": ["Quảng cáo banner", "Quảng cáo pop-up", "Quảng cáo đan xen", "Quảng cáo mở rộng"], "answerIndex": 1, "answerLetter": "B"}, {"num": 51, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Quảng cáo dưới dạng một ô hình ảnh, bên trong là ảnh động, được gọi là gì?", "options": ["Quảng cáo banner", "Quảng cáo pop-up", "Quảng cáo đan xen", "Quảng cáo mở rộng"], "answerIndex": 0, "answerLetter": "A"}, {"num": 52, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Yếu tố nào KHÔNG phải là hạn chế của quảng cáo trực tuyến?", "options": ["Thiếu tiêu chuẩn chung để đánh giá", "Khó phân đoạn thị trường", "Khó đo quy mô thị trường", "Khó so sánh các cơ hội quảng cáo"], "answerIndex": 1, "answerLetter": "B"}, {"num": 53, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Hoạt động tiếp thị dùng Internet và công nghệ trực tuyến được gọi là gì?", "options": ["Marketing truyền thống", "Marketing quan hệ", "Online Marketing", "Marketing nguyên nhân"], "answerIndex": 2, "answerLetter": "C"}, {"num": 54, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Tiếp thị ……… chỉ kế hoạch tổng thể của doanh nghiệp nhằm tiếp cận người tiêu dùng tiềm năng.", "options": ["Chiến lược (strategy)", "Địa điểm (place)", "Giá (price)", "Khuyến mãi (promotion)"], "answerIndex": 0, "answerLetter": "A"}, {"num": 55, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Việc khách hàng mua đi mua lại cùng một thương hiệu được gọi là gì?", "options": ["Chiến dịch quảng cáo", "Người mua tiềm năng", "Thói quen mua sắm", "Hình ảnh công ty"], "answerIndex": 2, "answerLetter": "C"}, {"num": 56, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "……… là những người có lượng lớn người theo dõi trên mạng xã hội.", "options": ["Người có ảnh hưởng", "Nhà đầu tư", "Người đi vay", "Nhân viên ngân hàng"], "answerIndex": 0, "answerLetter": "A"}, {"num": 57, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "……… là một câu ngắn gồm vài từ, giúp nhận diện công ty hoặc thương hiệu.", "options": ["Logo", "Slogan", "Banner", "Phiếu mua hàng"], "answerIndex": 1, "answerLetter": "B"}, {"num": 58, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Một phụ huynh đang tìm lớp học trực tuyến cho con thường sẽ KHÔNG làm điều gì?", "options": ["Tìm kiếm thông tin trên Google", "Chọn trung tâm có ít đánh giá", "Tin lời bạn bè đã dùng dịch vụ", "Xem các bài đánh giá về trang"], "answerIndex": 1, "answerLetter": "B"}, {"num": 59, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Quá trình thu thập, phân tích, diễn giải thông tin về thị trường, sản phẩm, dịch vụ và về khách hàng trong quá khứ, hiện tại, tiềm năng được gọi là gì?", "options": ["Kế hoạch tiếp thị", "Chiến lược tiếp thị", "Nghiên cứu thị trường", "Kiểm thử sản phẩm"], "answerIndex": 2, "answerLetter": "C"}, {"num": 60, "de": 12, "deTitle": "IE-New-Bài tập 12", "question": "Tài liệu chi tiết, toàn diện phác thảo các hoạt động quảng cáo và tiếp thị cho năm tới được gọi là gì?", "options": ["Chiến lược tiếp thị", "Kế hoạch tiếp thị", "Nghiên cứu thị trường", "Kiểm thử sản phẩm"], "answerIndex": 1, "answerLetter": "B"}, {"num": 61, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Các tính năng sau của Google đều hỗ trợ bán hàng trực tuyến, TRỪ tính năng nào?", "options": ["Google Keyword Planner", "Google Trends", "Google Suggestion", "Google Watch"], "answerIndex": 3, "answerLetter": "D"}, {"num": 62, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Thói quen của nhóm người nhiều khả năng quan tâm tới sản phẩm, dịch vụ của doanh nghiệp gắn với khái niệm nào?", "options": ["Thị trường mục tiêu", "Phân khúc thị trường", "Hoạt động marketing", "Nhận biết thương hiệu"], "answerIndex": 0, "answerLetter": "A"}, {"num": 63, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Công cụ khảo sát có thể được thực hiện dưới dạng nào?", "options": ["Bảng câu hỏi trên giấy", "Phỏng vấn trực tiếp", "Trực tuyến (SurveyMonkey, Google Forms)", "Tất cả các dạng trên"], "answerIndex": 3, "answerLetter": "D"}, {"num": 64, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Thị trường mục tiêu có thể được mô tả như thế nào?", "options": ["Nhóm khách hàng mà doanh nghiệp muốn thu hút", "Xu hướng mà thị trường đang hướng tới", "Cách doanh nghiệp thu hút khách hàng của mình", "Một mẫu đại diện cho toàn bộ thị trường"], "answerIndex": 0, "answerLetter": "A"}, {"num": 65, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Hoạt động quảng cáo diễn ra ở giai đoạn nào trong vòng đời sản phẩm?", "options": ["Suy thoái", "Bão hòa", "Giới thiệu", "Tăng trưởng"], "answerIndex": 2, "answerLetter": "C"}, {"num": 66, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Chiến thuật kỹ thuật số nào thích hợp hơn cả để cải thiện thương hiệu?", "options": ["Email quảng cáo", "Quảng cáo trên trang tìm kiếm", "Tối ưu công cụ tìm kiếm (SEO)", "Tiếp thị bằng video"], "answerIndex": 3, "answerLetter": "D"}, {"num": 67, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Cách lập kế hoạch dài hạn, hướng tới tương lai với mục tiêu chính là có được lợi thế cạnh tranh bền vững được gọi là gì?", "options": ["Kế hoạch tiếp thị", "Quảng cáo", "Chiến lược tiếp thị", "Tiếp thị"], "answerIndex": 2, "answerLetter": "C"}, {"num": 68, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Mã độc được hiểu là gì?", "options": ["Tệp tạm sinh ra khi người dùng chạy các ứng dụng trên máy tính", "Chương trình lén chèn vào hệ thống để phá hoại, đánh cắp, gây gián đoạn", "Ứng dụng chứa quảng cáo, chương trình lạ đi kèm phần mềm tải từ mạng", "Ứng dụng thừa được cài sẵn trên máy mà người dùng không dùng tới"], "answerIndex": 1, "answerLetter": "B"}, {"num": 69, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Ứng dụng không mong muốn được hiểu là gì?", "options": ["Tệp tạm sinh ra khi người dùng chạy các ứng dụng trên máy tính", "Chương trình lén chèn vào hệ thống để phá hoại, đánh cắp, gây gián đoạn", "Ứng dụng chứa quảng cáo, chương trình lạ đi kèm phần mềm tải từ mạng", "Ứng dụng thừa được cài sẵn trên máy mà người dùng không dùng tới"], "answerIndex": 2, "answerLetter": "C"}, {"num": 70, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Hacker tìm cách tấn công một máy chủ qua Internet là kiểu tấn công nào?", "options": ["Tấn công từ xa", "Truy cập vật lý", "Truy cập cục bộ", "Tấn công nội bộ"], "answerIndex": 0, "answerLetter": "A"}, {"num": 71, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Hacker thực hiện tấn công Trojan-Backdoor theo cách nào?", "options": ["Cài Trojan Server lên máy nạn nhân, điều khiển bằng Trojan Client", "Dùng Trojan Client tấn công máy nạn nhân qua cổng tìm được khi quét", "Dùng Trojan Server tấn công máy nạn nhân qua cổng tìm được khi quét", "Cài Trojan Client lên máy nạn nhân, điều khiển bằng Trojan Server"], "answerIndex": 0, "answerLetter": "A"}, {"num": 72, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Sâu máy tính và các loại virus khác lây lan bằng cách nào?", "options": ["Tự động lan và lây nhiễm từ hệ thống này sang hệ thống khác", "Lây lan qua các tệp đính kèm trong thư điện tử", "Hầu như không lây nếu không mở hoặc chạy chương trình bị nhiễm", "Lây lan qua phần nội dung của thư điện tử"], "answerIndex": 2, "answerLetter": "C"}, {"num": 73, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Thiết bị nào dùng bộ lọc gói và quy tắc truy cập để kiểm soát việc truy cập từ mạng công cộng như Internet vào mạng riêng?", "options": ["Điểm truy cập không dây", "Bộ định tuyến (Router)", "Tường lửa (Firewall)", "Bộ chuyển mạch (Switch)"], "answerIndex": 2, "answerLetter": "C"}, {"num": 74, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Chứng thực thông điệp điện tử bằng ……… giúp người nhận hay bên thứ ba biết được nguồn gốc thông điệp và sự đồng ý của bên gửi.", "options": ["Mã khóa bí mật", "Mã khóa công cộng", "Chữ ký điện tử", "Cơ quan chứng thực"], "answerIndex": 2, "answerLetter": "C"}, {"num": 75, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Khi giao dịch điện tử B2B, để có bằng chứng chữ ký trên hợp đồng đúng là của đối tác đang giao dịch thì cần điều kiện gì?", "options": ["Một cơ quan nhà nước đứng ra bảo đảm", "Một tổ chức quốc tế uy tín đứng ra bảo đảm", "Một ngân hàng lớn, tài chính mạnh bảo đảm", "Tổ chức trung gian uy tín, đủ tài chính bảo đảm"], "answerIndex": 3, "answerLetter": "D"}, {"num": 76, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Yếu tố nào KHÔNG được dùng trong quy trình tạo lập chữ ký số?", "options": ["Thông điệp gốc", "Bản tóm lược thông điệp", "Khóa công cộng", "Chữ ký điện tử"], "answerIndex": 2, "answerLetter": "C"}, {"num": 77, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Yếu tố nào KHÔNG được dùng trong quy trình xác nhận chữ ký số?", "options": ["Thông điệp đã nhận", "Khóa bí mật", "Bản tóm lược thông điệp", "Kết quả so sánh hai bản tóm lược"], "answerIndex": 1, "answerLetter": "B"}, {"num": 78, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Đâu KHÔNG phải là mục đích của tấn công DoS?", "options": ["Chiếm băng thông, làm ngập mạng để người dùng thường không dùng được dịch vụ", "Cắt kết nối giữa hai máy, chặn truy cập dịch vụ của những người dùng cụ thể", "Bắt máy chủ xử lý liên tục các yêu cầu phức tạp để không phản hồi máy khách", "Chiếm đoạt và phá hoại dữ liệu đang được lưu trữ trên máy chủ của nạn nhân"], "answerIndex": 3, "answerLetter": "D"}, {"num": 79, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Phương án nào mô tả hình thức nghe lén thông tin?", "options": ["Ứng dụng chứa quảng cáo, chương trình lạ đi kèm phần mềm tải từ Internet", "Lợi dụng kết nối không bảo mật để xem dữ liệu khi người dùng gửi hoặc nhận", "Bắt máy chủ xử lý liên tục yêu cầu phức tạp để không phản hồi máy khách", "Lập website dùng tên, hình ảnh của người khác để mạo danh, gây nhầm lẫn"], "answerIndex": 1, "answerLetter": "B"}, {"num": 80, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Phương án nào mô tả hành vi giả mạo website?", "options": ["Ứng dụng chứa quảng cáo, chương trình lạ đi kèm phần mềm tải từ Internet", "Lợi dụng kết nối không bảo mật để xem dữ liệu khi người dùng gửi hoặc nhận", "Bắt máy chủ xử lý liên tục yêu cầu phức tạp để không phản hồi máy khách", "Lập website dùng tên, hình ảnh của người khác để mạo danh, gây nhầm lẫn"], "answerIndex": 3, "answerLetter": "D"}, {"num": 81, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Phần mềm diệt virus thuộc loại phần mềm nào?", "options": ["Phần mềm hệ thống", "Phần mềm công cụ", "Phần mềm ứng dụng", "Phần mềm tiện ích"], "answerIndex": 3, "answerLetter": "D"}, {"num": 82, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Mức truy cập mặc định nên đặt trên máy chủ là mức nào?", "options": ["Full access", "No access", "Read access", "Write access"], "answerIndex": 1, "answerLetter": "B"}, {"num": 83, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Quyền truy cập nào cho phép lưu một tập tin?", "options": ["Đọc (Read)", "Sao chép (Copy)", "Hiệu chỉnh (Modify)", "Ghi (Write)"], "answerIndex": 3, "answerLetter": "D"}, {"num": 84, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Đâu KHÔNG phải là hình thức tấn công mạng trong thương mại điện tử?", "options": ["Tấn công từ chối dịch vụ (DoS)", "Từ chối dịch vụ phân tán (DDoS)", "Tấn công giả mạo (Phishing)", "Phát tờ rơi bôi xấu doanh nghiệp"], "answerIndex": 3, "answerLetter": "D"}, {"num": 85, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Keylogger là gì?", "options": ["Phần mềm dò các phím bị hỏng trên bàn phím và gợi ý cách sửa", "Phần mềm hay thiết bị ghi lại mọi phím người dùng đã gõ", "Bàn phím ảo để dùng thay khi bàn phím thật bị hỏng", "Trang web chia sẻ mẹo và tiện ích dùng cho bàn phím"], "answerIndex": 1, "answerLetter": "B"}, {"num": 86, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Những kẻ tấn công mạng để mua vui, khoe khoang và tò mò khám phá an ninh mạng thường được gọi là gì?", "options": ["Hacker mũ trắng", "Hacker mũ đen", "Script Kiddie", "Newbie (tân binh)"], "answerIndex": 2, "answerLetter": "C"}, {"num": 87, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Trong thương mại điện tử, những nguy cơ nào có thể dẫn tới bị tấn công mạng?", "options": ["Website, hệ thống có lỗ hổng bảo mật", "Hệ thống chứa thông tin quan trọng", "Đối thủ cạnh tranh không lành mạnh", "Tất cả các phương án còn lại"], "answerIndex": 3, "answerLetter": "D"}, {"num": 88, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Hình thức nào KHÔNG phải là kiểu tấn công phổ biến trong thương mại điện tử?", "options": ["Mã độc", "Trojan", "Từ chối dịch vụ", "Hack Facebook"], "answerIndex": 3, "answerLetter": "D"}, {"num": 89, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Virus và sâu máy tính khác nhau ở điểm nào?", "options": ["Khả năng tự nhân bản", "Khả năng tự phát tán", "Đe dọa hoạt động hệ thống", "Tất cả phương án còn lại đều sai"], "answerIndex": 1, "answerLetter": "B"}, {"num": 90, "de": 13, "deTitle": "IE-New-Bài tập 13", "question": "Yếu tố nào KHÔNG liên quan đến việc bảo đảm an toàn hệ thống mạng?", "options": ["Tường lửa (Firewall)", "Giao thức https://", "Bộ nhớ RAM", "Mạng riêng ảo (VPN)"], "answerIndex": 2, "answerLetter": "C"}, {"num": 91, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Mã độc tống tiền WannaCry đã tấn công website của doanh nghiệp Việt Nam và nhiều nước bằng cách nào?", "options": ["Mã hóa dữ liệu", "Đánh cắp dữ liệu", "Đánh sập website", "Lấy cắp thông tin khách"], "answerIndex": 0, "answerLetter": "A"}, {"num": 92, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Website TMĐT X bị tin tặc tấn công và lấy đi toàn bộ thông tin khách hàng. Đây là loại rủi ro nào?", "options": ["Rủi ro về dữ liệu", "Rủi ro về công nghệ", "Rủi ro về quy trình giao dịch", "Rủi ro về luật pháp, tiêu chuẩn"], "answerIndex": 0, "answerLetter": "A"}, {"num": 93, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Điểm khác biệt chính giữa tấn công DoS và DDoS là gì?", "options": ["Mục đích của cuộc tấn công", "Hình thức của cuộc tấn công", "Số máy tính được huy động tấn công", "Tất cả các phương án còn lại"], "answerIndex": 2, "answerLetter": "C"}, {"num": 94, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Nên dùng biện pháp nào để giữ tài khoản cá nhân (Facebook, email…) không bị mất?", "options": ["Cài đặt tường lửa", "Bật xác thực hai lớp", "Dùng mạng riêng ảo", "Dùng chứng chỉ SSL"], "answerIndex": 1, "answerLetter": "B"}, {"num": 95, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Tường lửa (Firewall) có tác dụng gì?", "options": ["Chặn tấn công từ bên ngoài vào hệ thống", "Mã hóa dữ liệu trong hệ thống để tránh lộ", "Xóa dữ liệu khi hệ thống bị tấn công", "Chặn toàn bộ mọi truy cập vào hệ thống"], "answerIndex": 0, "answerLetter": "A"}, {"num": 96, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Tấn công từ chối dịch vụ là kiểu tấn công như thế nào?", "options": ["Nhắm thẳng vào cơ sở dữ liệu", "Giả danh tổ chức uy tín để lừa khách", "Dồn truy cập cực lớn vào web cùng lúc", "Mã hóa toàn bộ dữ liệu của nạn nhân"], "answerIndex": 2, "answerLetter": "C"}, {"num": 97, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "RSA là gì?", "options": ["Giải thuật mã công khai", "Tên một tổ chức mã hóa quốc tế", "Giải thuật mã khóa riêng", "Tất cả đều sai"], "answerIndex": 0, "answerLetter": "A"}, {"num": 98, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Loại mã độc nào có thể được cài sẵn nhưng chưa gây hại cho tới khi một hoạt động nhất định kích hoạt nó?", "options": ["Sâu (Worm)", "Trojan horse", "Bom logic (Logic bomb)", "Virus ẩn (Stealth virus)"], "answerIndex": 2, "answerLetter": "C"}, {"num": 99, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Kiểu tấn công nào KHÔNG phải là tấn công chủ động?", "options": ["Nghe lén (eavesdropping)", "Từ chối dịch vụ (DoS)", "Phát lại (replay)", "Giả mạo (masquerade)"], "answerIndex": 0, "answerLetter": "A"}, {"num": 100, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Nhận định nào về mã khóa công khai là đúng?", "options": ["Một khóa để mã hóa, một khóa khác để giải mã", "Có thể dùng khóa công khai (public) để mã hóa", "Cả hai nhận định trên đều đúng", "Cả hai nhận định trên đều sai"], "answerIndex": 2, "answerLetter": "C"}, {"num": 101, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Tập tin nào dưới đây nhiều khả năng chứa virus nhất?", "options": ["qlsv.dat", "anhnen.jpeg", "ghichu.txt", "anh1.gif.exe"], "answerIndex": 3, "answerLetter": "D"}, {"num": 102, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Loại mã độc nào bị phát hiện ngay khi máy tính vừa nhiễm?", "options": ["Bom logic", "Keylogger", "Sâu (Worm)", "Phần mềm gián điệp"], "answerIndex": 2, "answerLetter": "C"}, {"num": 103, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Quyền truy cập nào cho phép sửa thuộc tính của một tập tin?", "options": ["Hiệu chỉnh (Modify)", "Sao chép (Copy)", "Biên tập (Edit)", "Đọc (Read)"], "answerIndex": 0, "answerLetter": "A"}, {"num": 104, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Nên thiết lập chính sách tài khoản nào để ngăn tấn công ác ý vào tài khoản người dùng?", "options": ["Giới hạn thời gian sử dụng", "Đặt ngày hết hạn tài khoản", "Giới hạn số lần đăng nhập", "Khóa tài khoản không dùng"], "answerIndex": 2, "answerLetter": "C"}, {"num": 105, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Mật khẩu cần có độ dài tối thiểu là bao nhiêu?", "options": ["Từ 12 đến 15 ký tự", "Từ 3 đến 5 ký tự", "8 ký tự", "Từ 1 đến 3 ký tự"], "answerIndex": 2, "answerLetter": "C"}, {"num": 106, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Khóa mật mã độ dài nào dễ bị bẻ khóa nhất?", "options": ["128 bit", "32 bit", "256 bit", "64 bit"], "answerIndex": 1, "answerLetter": "B"}, {"num": 107, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Cách tốt nhất để khắc phục điểm yếu bảo mật của hệ điều hành là gì?", "options": ["Cài bản service pack mới nhất", "Cài lại một hệ điều hành phổ biến", "Sao lưu hệ thống thường xuyên", "Tắt máy khi không sử dụng"], "answerIndex": 0, "answerLetter": "A"}, {"num": 108, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Mật khẩu nào dưới đây khó bị hacker phá nhất?", "options": ["password83", "reception", "!$aLtNb83", "LaT3r"], "answerIndex": 2, "answerLetter": "C"}, {"num": 109, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Phương thức kết nối từ xa nào được coi là luôn kết nối Internet, làm tăng rủi ro vì lúc nào cũng mở trước các cuộc tấn công?", "options": ["Cable modem và DSL", "Quay số (Dial-up)", "Không dây (Wireless)", "SSH"], "answerIndex": 0, "answerLetter": "A"}, {"num": 110, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Bộ lọc địa chỉ MAC được hiểu là gì?", "options": ["Một loại tường lửa cá nhân", "Chặn truy cập từ một địa chỉ MAC nhất định", "Cho phép truy cập tới một địa chỉ MAC nhất định", "Tất cả các phương án trên"], "answerIndex": 3, "answerLetter": "D"}, {"num": 111, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Thiết bị nào kiểm soát truy cập từ mạng công cộng như Internet vào mạng riêng bằng bộ lọc gói và các quy tắc truy cập?", "options": ["Điểm truy cập không dây", "Bộ định tuyến (Router)", "Tường lửa (Firewall)", "Bộ chuyển mạch (Switch)"], "answerIndex": 2, "answerLetter": "C"}, {"num": 112, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Trong hệ mật mã nào, bên gửi và bên nhận dùng chung một khóa để mã hóa và giải mã?", "options": ["Bất đối xứng", "Đối xứng", "RSA", "Diffie-Hellman"], "answerIndex": 1, "answerLetter": "B"}, {"num": 113, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Trong hệ mật mã nào, bên gửi và bên nhận dùng hai khóa khác nhau để mã hóa và giải mã?", "options": ["Skipjack", "Blowfish", "Bất đối xứng", "Đối xứng"], "answerIndex": 2, "answerLetter": "C"}, {"num": 114, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Chữ ký số được dùng nhằm mục đích gì?", "options": ["Bảo mật để người ngoài không đọc được", "Kiểm tra danh tính của người gửi", "Cung cấp chứng chỉ số", "Thu hồi một chứng chỉ số"], "answerIndex": 1, "answerLetter": "B"}, {"num": 115, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Bộ lọc gói thực hiện chức năng gì?", "options": ["Chặn gói tin trái phép từ mạng ngoài vào", "Cho phép mọi gói tin đi ra khỏi mạng", "Cho phép mọi gói tin đi vào trong mạng", "Loại bỏ xung đột xảy ra trong mạng"], "answerIndex": 0, "answerLetter": "A"}, {"num": 116, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "An toàn thông tin được bảo đảm bằng cách nào?", "options": ["Dùng phương pháp mã hóa", "Dùng tường lửa", "Phân quyền truy cập", "Cả ba phương án trên"], "answerIndex": 3, "answerLetter": "D"}, {"num": 117, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Kẻ trộm trên mạng (sniffer) dùng phần mềm lấy cắp thông tin giá trị như thư điện tử, dữ liệu kinh doanh, báo cáo mật… Đây là rủi ro thuộc nhóm nào?", "options": ["Rủi ro dữ liệu", "Rủi ro công nghệ", "Rủi ro quy trình giao dịch", "Rủi ro luật pháp, tiêu chuẩn"], "answerIndex": 1, "answerLetter": "B"}, {"num": 118, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Thông tin tài khoản cá nhân bị đánh cắp khi giao dịch TMĐT do gặp website giả mạo hay bị tin tặc tấn công. Đây là rủi ro thuộc nhóm nào?", "options": ["Rủi ro dữ liệu", "Rủi ro công nghệ", "Rủi ro quy trình giao dịch", "Rủi ro luật pháp, tiêu chuẩn"], "answerIndex": 0, "answerLetter": "A"}, {"num": 119, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Virus máy tính là gì?", "options": ["Bệnh có thể lây sang người khi dùng Internet", "Chương trình tự nhân bản, lây từ đối tượng này sang đối tượng khác", "Người truy cập máy người khác để sao chép tệp trái phép", "Phần mềm dùng để sao chép dữ liệu trái phép"], "answerIndex": 1, "answerLetter": "B"}, {"num": 120, "de": 14, "deTitle": "IE-New-Bài tập 14", "question": "Virus máy tính gây ra những tác hại gì?", "options": ["Tiêu tốn tài nguyên hệ thống", "Phá hủy hoặc đánh cắp dữ liệu", "Gây phiền toái cho người dùng", "Cả ba phương án trên"], "answerIndex": 3, "answerLetter": "D"}, {"num": 121, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Muốn ký một tài liệu rồi gửi cho người khác thì phải dùng khóa nào?", "options": ["Khóa công khai của bên gửi", "Khóa công khai của bên nhận", "Khóa bí mật của bên gửi", "Khóa bí mật của bên nhận"], "answerIndex": 2, "answerLetter": "C"}, {"num": 122, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Văn bản đã qua mã hóa được gọi là gì?", "options": ["Bản mã", "Khóa công khai", "Mật mã đối xứng", "Chứng chỉ số"], "answerIndex": 0, "answerLetter": "A"}, {"num": 123, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Theo cách tiếp cận hệ thống, xây dựng ứng dụng TMĐT gồm các bước nào?", "options": ["Thuê web theo mẫu đối thủ, chuẩn bị đội IT, đăng ký, triển khai, kiểm tra, vận hành và bảo trì", "Lập kế hoạch, phân tích, thiết kế, xây dựng, kiểm tra, vận hành và bảo trì, tối ưu hiệu suất", "Thuê web theo mẫu đã phân tích, chuẩn bị đội IT, đăng ký, triển khai, kiểm tra, vận hành, bảo trì", "Thuê web theo mẫu đối thủ, đăng ký, triển khai, kiểm tra, vận hành và bảo trì, tối ưu hiệu suất"], "answerIndex": 1, "answerLetter": "B"}, {"num": 124, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Máy chủ ứng dụng của website thương mại điện tử là gì?", "options": ["Máy chủ quản lý tên miền, cấu hình tên miền trỏ tới IP của website", "Máy chủ lưu tài liệu và cơ sở dữ liệu nội bộ của doanh nghiệp", "Máy chủ cài phần mềm cung cấp các chức năng kinh doanh của website", "Máy chủ chứa dịch vụ đám mây cho cá nhân, tổ chức thuê sử dụng"], "answerIndex": 2, "answerLetter": "C"}, {"num": 125, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Để website TMĐT hoàn thiện và phát triển tốt hơn, doanh nghiệp cần bổ sung thêm gì?", "options": ["Ứng dụng di động hỗ trợ đặt hàng, thanh toán", "Thật nhiều hình ảnh động bắt mắt trên website", "Thật nhiều mục tin tức, bài đăng cho khách hàng", "Mục thảo luận đủ mọi chủ đề cho khách hàng"], "answerIndex": 0, "answerLetter": "A"}, {"num": 126, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Khi xây dựng website TMĐT, doanh nghiệp cần quan tâm tới các yếu tố sau, TRỪ yếu tố nào?", "options": ["Các đối thủ cạnh tranh", "Chiến lược và mục tiêu doanh nghiệp", "Nội dung, trình bày và chức năng web", "Máy tính công ty có đủ mạnh chạy thử web"], "answerIndex": 3, "answerLetter": "D"}, {"num": 127, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Website TMĐT cho phép khách chọn, mua sản phẩm và thanh toán cần có các chức năng sau, TRỪ chức năng nào?", "options": ["Tìm kiếm sản phẩm và giỏ hàng", "Xác nhận phương thức thanh toán", "Cập nhật địa chỉ, hóa đơn, tên người nhận", "Liên kết tới web bán sản phẩm tương tự"], "answerIndex": 3, "answerLetter": "D"}, {"num": 128, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Để quản trị website TMĐT, chủ doanh nghiệp phải đăng nhập bằng tài khoản riêng, và khi đó điều gì đúng?", "options": ["Giao diện quản trị thường khác giao diện khách hàng thấy", "Giao diện quản trị thường giống hệt giao diện khách thấy", "Người quản trị phải giỏi sâu về CNTT, CSDL và lập trình", "Người quản trị phải giỏi sâu về phần cứng, thiết bị mạng"], "answerIndex": 0, "answerLetter": "A"}, {"num": 129, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Bán lẻ trực tuyến được hiểu là gì?", "options": ["Bán hàng hóa, dịch vụ qua Internet và kênh điện tử tới cá nhân, hộ gia đình", "Các công ty bán hàng hóa và dịch vụ cho nhau thông qua mạng Internet", "Việc luân chuyển hàng hóa giữa các chi nhánh của cùng một công ty", "Việc tổ chức mở các cửa hàng bán lẻ tại khu trung tâm thành phố"], "answerIndex": 0, "answerLetter": "A"}, {"num": 130, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Đặc trưng nào KHÔNG phải của hàng hóa bán lẻ trực tuyến?", "options": ["Hàng có thương hiệu được biết đến rộng rãi", "Hàng được bảo hành bởi người bán uy tín", "Hàng thực phẩm nhưng không được đóng gói", "Sản phẩm số như phần mềm, nhạc, video"], "answerIndex": 2, "answerLetter": "C"}, {"num": 131, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Điều nào KHÔNG phải là yêu cầu khi thiết kế website B2C?", "options": ["Có đủ tiện ích đặt hàng và thanh toán trực tuyến", "Giao diện đẹp, chuyên nghiệp, hiển thị tốt trên di động", "Có nhiều bản tin thời sự trong ngày cho người xem", "Liên kết bán hàng tối đa qua các mạng xã hội"], "answerIndex": 2, "answerLetter": "C"}, {"num": 132, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Quản lý dự trữ của doanh nghiệp gồm các công việc sau, TRỪ công việc nào?", "options": ["Nhận hàng và lưu giữ hàng", "Kiểm tra hàng và ghi sổ", "Sắp xếp hàng và đặt mua", "Tìm sản phẩm mới để bán"], "answerIndex": 3, "answerLetter": "D"}, {"num": 133, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Quy trình xử lý đơn hàng trong TMĐT B2C gồm những bước nào?", "options": ["Bổ sung thông tin đơn mới, sửa thông tin khách, liên hệ khách về đơn, xác thực đơn", "Xác thực đơn hàng, xác định cách vận chuyển và phương thức thanh toán", "Liên hệ khách hàng về đơn, xác thực đơn hàng, tiến hành thanh toán", "Gửi email cho khách hàng, xác nhận việc thanh toán, giao hàng"], "answerIndex": 0, "answerLetter": "A"}, {"num": 134, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Hậu cần ngược KHÔNG bao gồm yếu tố nào?", "options": ["Hàng trả lại cho người bán do giao sai hoặc chưa giao", "Hàng hư hỏng bị khách hoặc đơn vị vận chuyển trả về", "Hàng hóa bị trục trặc, lỗi kỹ thuật", "Chuyển hàng giữa các kho của doanh nghiệp"], "answerIndex": 3, "answerLetter": "D"}, {"num": 135, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Trong quản trị bán lẻ điện tử, doanh nghiệp cần chú trọng những yếu tố chính nào?", "options": ["Chủng loại hàng, đơn hàng, khách hàng, vận chuyển, doanh thu, thanh toán, marketing", "Nghiên cứu cải tiến sản phẩm của nhà sản xuất, tình trạng các nhà cung ứng hàng hóa", "Các vấn đề thời sự trong xã hội, xu hướng và nhu cầu của người tiêu dùng", "Quản lý nhân viên của doanh nghiệp và sự gia tăng của các đối thủ cạnh tranh"], "answerIndex": 0, "answerLetter": "A"}, {"num": 136, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Trong quản trị website B2C, thông tin khách hàng dùng cho quản lý đơn hàng và quan hệ khách hàng được lấy từ đâu?", "options": ["Từ khách nhập khi mua hoặc nhân viên cập nhật đơn", "Từ các chiến dịch marketing của doanh nghiệp", "Từ các cuộc khảo sát chất lượng hàng hóa, dịch vụ", "Từ các sự kiện giới thiệu sản phẩm của doanh nghiệp"], "answerIndex": 0, "answerLetter": "A"}, {"num": 137, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Website B2C cần có các chức năng nào để quản trị bán lẻ điện tử hiệu quả?", "options": ["Quản lý hàng, đơn, khách, khuyến mãi, kết nối vận chuyển và thanh toán", "Quản lý nhân sự, chấm công, lương thưởng của nhân viên", "Quản lý danh mục hàng hóa và hệ thống kho bãi", "Quản lý danh sách khách hàng và đối tác cung ứng"], "answerIndex": 0, "answerLetter": "A"}, {"num": 138, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Lợi ích nào dưới đây KHÔNG thuộc về hệ thống CRM?", "options": ["Phục vụ khách tốt hơn, tăng hiệu quả trung tâm hỗ trợ", "Giúp xử lý đơn nhanh, đơn giản hóa tiếp thị và bán hàng", "Quản lý hàng tồn kho, hỗ trợ xử lý việc vận chuyển", "Tìm thêm khách hàng mới, tăng doanh thu từ khách hàng"], "answerIndex": 2, "answerLetter": "C"}, {"num": 139, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Xây dựng và khởi động website bán lẻ gồm những bước nào?", "options": ["Thuê thiết kế, đăng bài, quản trị website", "Lập kế hoạch, tìm và xử lý thông tin, chọn mô hình, xây web, duy trì", "Mua web mẫu, dùng thử, sửa đổi, đăng bài, bán hàng", "Dùng web giới thiệu doanh nghiệp, thêm chức năng đăng bài"], "answerIndex": 1, "answerLetter": "B"}, {"num": 140, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Yếu tố nào quan trọng nhất đối với một website?", "options": ["Mua tên miền và thuê hosting", "Tổ chức nội dung cho website", "Thiết kế giao diện website", "Bảo trì và cập nhật thông tin"], "answerIndex": 3, "answerLetter": "D"}, {"num": 141, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Hệ quản trị nội dung (CMS) của website B2C thường cần các chức năng quản trị cơ bản nào?", "options": ["Sản phẩm, danh mục, đơn hàng, khách hàng", "Sản phẩm, giá, địa điểm, nhân sự", "Ngân sách, nhân sự, khách hàng", "Sản phẩm, chương trình marketing, lương"], "answerIndex": 0, "answerLetter": "A"}, {"num": 142, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Quản trị chương trình ưu đãi giá trên website B2C thường là quản trị nội dung gì?", "options": ["Các tiện ích hỗ trợ bán hàng", "Mẫu mã của sản phẩm", "Các nhóm khách hàng", "Khuyến mãi và mã giảm giá"], "answerIndex": 3, "answerLetter": "D"}, {"num": 143, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Công cụ nào KHÔNG dùng để tạo website thương mại điện tử?", "options": ["Magento", "WooCommerce", "nopCommerce", "Hadoop"], "answerIndex": 3, "answerLetter": "D"}, {"num": 144, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Vòng đời phát triển hệ thống thương mại điện tử gồm những bước nào?", "options": ["Phân tích, thiết kế, xây dựng, kiểm tra, thực hiện", "Lập kế hoạch, phân tích, thiết kế, xây dựng, kiểm tra", "Phân tích, thiết kế, xây dựng, kiểm tra, bảo trì", "Lập kế hoạch, phân tích, xây dựng, kiểm tra, thực hiện"], "answerIndex": 0, "answerLetter": "A"}, {"num": 145, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Apache và IIS (Internet Information Services) là tên gọi của gì?", "options": ["Máy chủ Web (Web Server)", "Phần mềm máy chủ Web", "Thiết bị bảo mật trên Internet", "Một loại dịch vụ trên Internet"], "answerIndex": 1, "answerLetter": "B"}, {"num": 146, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Phần giao diện tương tác với người dùng trên website được gọi là gì?", "options": ["Interface", "FrontEnd", "BackEnd", "View"], "answerIndex": 1, "answerLetter": "B"}, {"num": 147, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Doanh nghiệp thuê ngoài dịch vụ lưu trữ website có ưu điểm gì?", "options": ["Dịch vụ chuyên nghiệp", "Tiết kiệm chi phí hơn", "Không phải lo kỹ thuật vận hành máy chủ", "Tất cả các phương án còn lại"], "answerIndex": 3, "answerLetter": "D"}, {"num": 148, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Theo cách tiếp cận hệ thống, nhiệm vụ nào KHÔNG nằm trong các bước xây dựng ứng dụng TMĐT?", "options": ["Phân tích hệ thống", "Chuyển đổi hệ thống", "Xây dựng hệ thống", "Thiết kế hệ thống"], "answerIndex": 1, "answerLetter": "B"}, {"num": 149, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Khi phân tích SWOT, doanh nghiệp phải mô tả những gì?", "options": ["Điểm mạnh, điểm yếu, cơ hội, thách thức", "Điểm mạnh, điểm yếu, thuận lợi, khó khăn", "Lợi ích, hạn chế, cơ hội, thách thức", "Không có phương án nào đúng"], "answerIndex": 0, "answerLetter": "A"}, {"num": 150, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Chức năng nào KHÔNG bắt buộc đối với phần mềm máy chủ thương mại điện tử?", "options": ["Danh mục sản phẩm", "Giỏ hàng điện tử", "Thanh toán trực tuyến", "Thông tin thị trường"], "answerIndex": 3, "answerLetter": "D"}, {"num": 151, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Muốn thiết lập nội dung hiển thị về sản phẩm, giá, khuyến mãi… trên website TMĐT thì cần dùng tài khoản nào?", "options": ["Tài khoản của khách hàng", "Tài khoản của Cục quản lý TMĐT", "Tài khoản tại ngân hàng", "Tài khoản quản trị (Admin)"], "answerIndex": 3, "answerLetter": "D"}, {"num": 152, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Khoản nào KHÔNG thuộc chi phí liên quan đến xây dựng ứng dụng thương mại điện tử?", "options": ["Chi phí xây dựng website", "Chi phí đầu tư, thuê máy chủ", "Chi phí thiết kế quảng cáo", "Chi phí đăng ký thương hiệu"], "answerIndex": 3, "answerLetter": "D"}, {"num": 153, "de": 15, "deTitle": "IE-New-Bài tập 15", "question": "Yếu tố nào KHÔNG ảnh hưởng tới tốc độ của trang web?", "options": ["Yêu cầu của khách hàng", "Số người dùng cùng lúc giờ cao điểm", "Yêu cầu về bảo mật", "Giá cả của sản phẩm"], "answerIndex": 3, "answerLetter": "D"}];
+const LETTERS = ["A", "B", "C", "D"];
+const STORAGE_WRONG = "tmdt_11_15_wrong_v1";
+
+let currentFilter = "all";
+let currentMode = "practice";
+let activeList = [];
+let userAnswers = {}; // key: question.num -> selected display index
+let examSubmitted = false;
+let wrongSet = new Set(JSON.parse(localStorage.getItem(STORAGE_WRONG) || "[]"));
+
+function saveWrongSet() {
+  localStorage.setItem(STORAGE_WRONG, JSON.stringify([...wrongSet]));
+  document.getElementById("wrongTabBtn").textContent = `Câu làm sai (${wrongSet.size})`;
+}
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildActiveList() {
+  let base = RAW_QUESTIONS;
+  if (currentFilter === "wrong") {
+    base = RAW_QUESTIONS.filter(q => wrongSet.has(q.num));
+  } else if (currentFilter !== "all") {
+    const de = Number(currentFilter);
+    base = RAW_QUESTIONS.filter(q => q.de === de);
+  }
+
+  const doShuffleQ = document.getElementById("shuffleQ").checked;
+  const doShuffleOpt = document.getElementById("shuffleOpt").checked;
+
+  let list = base.map(q => {
+    const opts = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answerIndex }));
+    const finalOpts = doShuffleOpt ? shuffleArr(opts) : opts;
+    return {
+      ...q,
+      displayOptions: finalOpts,
+      correctDisplayIdx: finalOpts.findIndex(o => o.isCorrect)
+    };
+  });
+
+  if (doShuffleQ) list = shuffleArr(list);
+  activeList = list;
+  userAnswers = {};
+  examSubmitted = false;
+  document.getElementById("resultBanner").style.display = "none";
+  document.getElementById("examFooter").style.display = currentMode === "exam" && activeList.length > 0 ? "flex" : "none";
+  renderAll();
+}
+
+function updateStats() {
+  const total = activeList.length;
+  const answered = Object.keys(userAnswers).length;
+  let correct = 0;
+  for (const q of activeList) {
+    if (userAnswers[q.num] !== undefined && userAnswers[q.num] === q.correctDisplayIdx) {
+      correct++;
+    }
+  }
+  const pct = total ? Math.round((answered / total) * 100) : 0;
+  document.getElementById("progressBar").style.width = pct + "%";
+  const showScore = currentMode === "practice" || examSubmitted;
+  document.getElementById("headerStats").textContent = showScore
+    ? `${answered}/${total} câu · Đúng ${correct} (${total ? Math.round(correct*100/total) : 0}%)`
+    : `${answered}/${total} câu đã chọn`;
+
+  // Update nav dots
+  const dots = document.querySelectorAll(".nav-dot");
+  dots.forEach((dot, i) => {
+    const q = activeList[i];
+    if (!q) return;
+    dot.className = "nav-dot";
+    const sel = userAnswers[q.num];
+    if (sel !== undefined) {
+      if (showScore) {
+        dot.classList.add(sel === q.correctDisplayIdx ? "ok" : "bad");
+      } else {
+        dot.classList.add("done");
+      }
+    }
+  });
+}
+
+function renderAll() {
+  const listEl = document.getElementById("quizList");
+  const navEl = document.getElementById("navGrid");
+  listEl.innerHTML = "";
+  navEl.innerHTML = "";
+
+  if (activeList.length === 0) {
+    listEl.innerHTML = `<div class="panel" style="text-align:center;color:var(--mute);">
+      ${currentFilter === "wrong" ? "Tuyệt vời! Bạn chưa có câu nào làm sai để ôn lại." : "Không có câu hỏi nào."}
+    </div>`;
+    updateStats();
+    return;
+  }
+
+  activeList.forEach((q, idx) => {
+    const dot = document.createElement("button");
+    dot.className = "nav-dot";
+    dot.textContent = q.num;
+    dot.onclick = () => document.getElementById(`qcard-${q.num}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    navEl.appendChild(dot);
+
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.id = `qcard-${q.num}`;
+    card.innerHTML = `
+      <div class="q-meta">
+        <span>Đề ${q.de} · Câu ${q.num}</span>
+        <span>${idx + 1} / ${activeList.length}</span>
+      </div>
+      <div class="q-title">Câu ${q.num}. ${escapeHtml(q.question)}</div>
+      <div class="opt-list" id="opts-${q.num}"></div>
+      <div id="fb-${q.num}"></div>
+    `;
+    listEl.appendChild(card);
+    renderQuestionOptions(q);
+  });
+  updateStats();
+}
+
+function escapeHtml(s) {
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderQuestionOptions(q) {
+  const wrap = document.getElementById(`opts-${q.num}`);
+  const fb = document.getElementById(`fb-${q.num}`);
+  if (!wrap) return;
+  wrap.innerHTML = "";
+  fb.innerHTML = "";
+
+  const sel = userAnswers[q.num];
+  const reveal = (currentMode === "practice" && sel !== undefined) || examSubmitted;
+
+  q.displayOptions.forEach((opt, optIdx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[optIdx]}.</span><span>${escapeHtml(opt.text)}</span>`;
+    if (reveal) {
+      btn.disabled = true;
+      if (optIdx === q.correctDisplayIdx) btn.classList.add("correct");
+      else if (sel === optIdx) btn.classList.add("wrong");
+    } else if (sel === optIdx) {
+      btn.classList.add("selected");
+    }
+    btn.onclick = () => selectOption(q, optIdx);
+    wrap.appendChild(btn);
+  });
+
+  if (reveal) {
+    const isRight = sel === q.correctDisplayIdx;
+    const correctLetter = LETTERS[q.correctDisplayIdx];
+    if (isRight) {
+      fb.innerHTML = `<div class="feedback ok">✓ Chính xác! Đáp án đúng là ${correctLetter}.</div>`;
+    } else {
+      fb.innerHTML = `<div class="feedback bad">✗ Chưa đúng. Đáp án chuẩn là ${correctLetter}. ${escapeHtml(q.displayOptions[q.correctDisplayIdx].text)}</div>`;
+    }
+  }
+}
+
+function selectOption(q, optIdx) {
+  if (currentMode === "practice" && userAnswers[q.num] !== undefined) return;
+  if (examSubmitted) return;
+  userAnswers[q.num] = optIdx;
+  if (currentMode === "practice") {
+    if (optIdx === q.correctDisplayIdx) wrongSet.delete(q.num);
+    else wrongSet.add(q.num);
+    saveWrongSet();
+  }
+  renderQuestionOptions(q);
+  updateStats();
+}
+
+document.getElementById("filterTabs").addEventListener("click", (e) => {
+  const btn = e.target.closest(".tab-btn");
+  if (!btn) return;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  currentFilter = btn.dataset.filter;
+  buildActiveList();
+});
+
+document.querySelectorAll('input[name="mode"]').forEach(r => {
+  r.addEventListener("change", (e) => {
+    currentMode = e.target.value;
+    buildActiveList();
+  });
+});
+
+document.getElementById("shuffleQ").addEventListener("change", buildActiveList);
+document.getElementById("shuffleOpt").addEventListener("change", buildActiveList);
+document.getElementById("resetBtn").addEventListener("click", buildActiveList);
+
+document.getElementById("submitExamBtn").addEventListener("click", () => {
+  examSubmitted = true;
+  let correct = 0;
+  for (const q of activeList) {
+    const sel = userAnswers[q.num];
+    if (sel === q.correctDisplayIdx) {
+      correct++;
+      wrongSet.delete(q.num);
+    } else {
+      wrongSet.add(q.num);
+    }
+    renderQuestionOptions(q);
+  }
+  saveWrongSet();
+  updateStats();
+  const total = activeList.length;
+  const score10 = total ? ((correct / total) * 10).toFixed(2) : "0.00";
+  document.getElementById("resultScore").textContent = `Kết quả: ${correct}/${total} câu đúng (${score10} / 10 điểm)`;
+  document.getElementById("resultDetail").textContent = `Bạn làm đúng ${correct} câu và sai/bỏ trống ${total - correct} câu. Các câu sai đã được tự động lưu vào mục "Câu làm sai".`;
+  document.getElementById("resultBanner").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("reviewWrongBtn").addEventListener("click", () => {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("wrongTabBtn").classList.add("active");
+  currentFilter = "wrong";
+  currentMode = "practice";
+  document.querySelector('input[name="mode"][value="practice"]').checked = true;
+  buildActiveList();
+});
+
+saveWrongSet();
+buildActiveList();
+</script>
+</body>
+</html>
